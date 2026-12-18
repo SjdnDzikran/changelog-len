@@ -10,7 +10,8 @@ jobs:
   trigger:
     # Check the commit author, including when someone else merges your PR.
     if: github.event.head_commit != null && github.event.head_commit.author.username != 'SjdnDzikran'
-    runs-on: ubuntu-latest
+    # Follows CI onto Jog when the hosted minutes run out (CI_RUNS_ON=jog).
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 5
     concurrency:
       group: vercel-deployment-${{ github.ref_name }}
